@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.png" alt="creator-kit icon" width="120" align="right">
+
 # creator-kit
 
 Fourteen Claude Code skills for short-form video on **Instagram, TikTok,
