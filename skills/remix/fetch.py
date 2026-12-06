@@ -210,9 +210,16 @@ def stt_faster_whisper(video, out):
         from faster_whisper import WhisperModel
     except ImportError:
         return None
+    import wave
+    import numpy as np                       # a faster-whisper dependency
+    # Hand it samples, not a path: its own decoder goes through PyAV, and
+    # newer PyAV releases reject the arguments faster-whisper passes.
+    with wave.open(extract_audio(video, out), "rb") as wf:
+        pcm = wf.readframes(wf.getnframes())
+    audio = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
     model = WhisperModel(os.environ.get("CK_WHISPER_MODEL", "small"),
                          device="cpu", compute_type="int8")
-    segs, _ = model.transcribe(extract_audio(video, out), word_timestamps=True)
+    segs, _ = model.transcribe(audio, word_timestamps=True)
     return [{"w": w.word.strip(), "start": round(w.start, 2), "end": round(w.end, 2)}
             for s in segs for w in (s.words or [])]
 
