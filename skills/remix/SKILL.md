@@ -25,8 +25,8 @@ original and call a copy has failed, and it is also how creators get reported.
 ## Tools
 
 ```bash
-python3 fetch.py URL --out ~/.claude/creator-kit/remix/{slug}
-python3 fetch.py video.mp4 --out ~/.claude/creator-kit/remix/{slug}
+python3 fetch.py URL --out ~/.claude/reels-shorts/remix/{slug}
+python3 fetch.py video.mp4 --out ~/.claude/reels-shorts/remix/{slug}
 python3 fetch.py URL --out DIR --apify-json item.json    # when yt-dlp is blocked
 python3 fetch.py median items.json                       # account baseline
 ```
@@ -122,7 +122,7 @@ pointing out.
 
 Ask **one** question before writing: what is your version? The thing that
 happened to you, with a number, that fits this shape. Read
-`~/.claude/creator-kit/voice.md` first. Its "Proof I can use" list often already
+`~/.claude/reels-shorts/voice.md` first. Its "Proof I can use" list often already
 has the answer, so offer two candidates from it instead of an open question.
 
 If there is no true thing, there is no script. Do not invent one.
@@ -150,7 +150,7 @@ none of them.
 ## Output
 
 The breakdown block, then the script block from `script`, then the captions.
-Append to `~/.claude/creator-kit/log.md` on "yes", with the source URL, so
+Append to `~/.claude/reels-shorts/log.md` on "yes", with the source URL, so
 `audit` can later tell which remixed formulas worked for this account.
 
 ## Never

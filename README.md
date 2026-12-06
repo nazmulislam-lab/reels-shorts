@@ -1,6 +1,6 @@
-<img src=".claude-plugin/icon.png" alt="creator-kit icon" width="120" align="right">
+<img src=".claude-plugin/icon.png" alt="reels-shorts icon" width="120" align="right">
 
-# creator-kit
+# reels-shorts
 
 Fourteen Claude Code skills for short-form video on **Instagram, TikTok,
 Facebook and YouTube Shorts**.
@@ -16,19 +16,19 @@ the caption for each platform, and strips the AI tells out of everything.
 ## Install
 
 ```
-/plugin marketplace add nazmulislam-lab/creator-kit
-/plugin install creator-kit@creator-kit
+/plugin marketplace add nazmulislam-lab/reels-shorts
+/plugin install reels-shorts@reels-shorts
 ```
 
-Then the commands are `/creator-kit:remix`, `/creator-kit:script` and so on.
+Then the commands are `/reels-shorts:remix`, `/reels-shorts:script` and so on.
 You can also just ask ("make me a script like this <link>") and the right skill
 loads.
 
 Local copy instead: `git clone` this repo, then
-`/plugin marketplace add /path/to/creator-kit`.
+`/plugin marketplace add /path/to/reels-shorts`.
 
 **Then spend ten minutes on your voice file.** Copy `templates/voice.md` to
-`~/.claude/creator-kit/voice.md` and fill it in, or send Claude three of your
+`~/.claude/reels-shorts/voice.md` and fill it in, or send Claude three of your
 own videos and say "write my voice.md from these". Every skill reads it. It
 says which platforms you post on, whether you film yourself or do voiceover,
 how you talk, and the real numbers you are happy to use. The skills never
@@ -101,7 +101,7 @@ the skills. Last checked: December 2026.
 
 ## Where it keeps things
 
-`~/.claude/creator-kit/`: `voice.md`, `swipe.md` (from `viral`), `plan.md`,
+`~/.claude/reels-shorts/`: `voice.md`, `swipe.md` (from `viral`), `plan.md`,
 `log.md` (every script you approved, with its formula, for `audit`), and
 `remix/<slug>/` (downloaded videos, transcripts, frames).
 
@@ -121,6 +121,6 @@ the skills. Last checked: December 2026.
 Built on [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill)
 by Jake Schincariol (MIT): the 26 hook formulas, `hookscore.py`, `beats.py`,
 `swipe.py`, `caption.py`, the humanizer and the original Instagram skill texts.
-creator-kit makes them work on four platforms, adds `remix` and `fetch.py`,
+reels-shorts makes them work on four platforms, adds `remix` and `fetch.py`,
 and adds Apify and transcription paths. Both copyrights are in
 [LICENSE](LICENSE).

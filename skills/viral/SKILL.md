@@ -18,7 +18,7 @@ looks. Run it monthly, not daily. Formulas last a season.
 One tool lives in this folder and it runs:
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/creator-kit/swipe.md
+python3 swipe.py captured.tsv --out ~/.claude/reels-shorts/swipe.md
 ```
 
 ## The one idea that makes this worth doing
@@ -127,7 +127,7 @@ account	followers	median	views	hook
 ```
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/creator-kit/swipe.md
+python3 swipe.py captured.tsv --out ~/.claude/reels-shorts/swipe.md
 ```
 
 It computes the outlier multiple, names the hook formula using the same 26
@@ -184,7 +184,7 @@ YOUR VERSION
   #3  "Nobody tells you the first 20 proposals are supposed to lose."
 ```
 
-Write the swipe file to `~/.claude/creator-kit/swipe.md`. `script`, `remix`
+Write the swipe file to `~/.claude/reels-shorts/swipe.md`. `script`, `remix`
 and `plan` all read it, which is the point: after this runs once, the rest of
 the kit works from the user's own evidence instead of from defaults.
 

@@ -1,6 +1,6 @@
 # voice.md
 
-Copy this to `~/.claude/creator-kit/voice.md` and fill it in. Every skill in
+Copy this to `~/.claude/reels-shorts/voice.md` and fill it in. Every skill in
 the kit reads it. Ten minutes here is the difference between scripts you shoot and
 scripts you rewrite.
 

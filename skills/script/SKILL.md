@@ -28,7 +28,7 @@ python3 beats.py script.txt --target 30 --wpm 180   # the user's own pace
 
 ## Before you write
 
-1. **Read `~/.claude/creator-kit/voice.md`** if it exists. It is the user's
+1. **Read `~/.claude/reels-shorts/voice.md`** if it exists. It is the user's
    voice profile: how they talk, what they never say, who they talk to, which
    platforms they post on, their pace. If it does not exist, ask for **three of
    their own videos** (links or files), run them through
@@ -43,7 +43,7 @@ python3 beats.py script.txt --target 30 --wpm 180   # the user's own pace
    ruined.
 4. **If the idea is thin, do not pad it.** Ask one question: what happened, to
    whom, and what did it cost or return. A short needs one specific true thing.
-5. **If `~/.claude/creator-kit/swipe.md` exists, read it.** The `viral` skill
+5. **If `~/.claude/reels-shorts/swipe.md` exists, read it.** The `viral` skill
    writes it. It is the user's own evidence about which formulas are working in
    their niche right now and it beats the defaults here.
 
@@ -119,7 +119,7 @@ Reply "yes" to log it, or tell me what to change.
 ```
 
 **7. Never publish.** This skill produces a script. The user shoots it and
-posts it. On "yes", append to `~/.claude/creator-kit/log.md`: date, platform,
+posts it. On "yes", append to `~/.claude/reels-shorts/log.md`: date, platform,
 hook formula id, first line, and the source URL if it came from `remix`, so
 `audit` has a history later.
 
@@ -171,7 +171,7 @@ One script can run on all four. What changes:
 ## Example
 
 ```
-/creator-kit:script we cut proposal time from 5 hours to 20 minutes with one template
+/reels-shorts:script we cut proposal time from 5 hours to 20 minutes with one template
 ```
 
 ```

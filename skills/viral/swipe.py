@@ -21,7 +21,7 @@ If you only have `followers`, leave median out and the script says so.
 
 Usage
   python3 swipe.py captured.tsv
-  python3 swipe.py captured.tsv --out ~/.claude/creator-kit/swipe.md
+  python3 swipe.py captured.tsv --out ~/.claude/reels-shorts/swipe.md
   python3 swipe.py captured.tsv --json
 """
 
