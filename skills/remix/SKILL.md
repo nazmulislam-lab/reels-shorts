@@ -34,8 +34,9 @@ python3 fetch.py median items.json                       # account baseline
 `fetch.py` downloads the video with yt-dlp, gets a word-timed transcript, pulls
 out the spoken hook (everything said before 3.0 seconds), splits the transcript
 into beats, finds every cut with ffmpeg scene detection, and saves up to 12
-keyframes. It writes `breakdown.json` and `transcript.txt` (one beat per line,
-the format `../script/beats.py` reads).
+keyframes. It writes `breakdown.json`, `transcript.txt` (one beat per line,
+the format `../script/beats.py` reads) and `original_script.txt` (the same
+beats with timestamps, for the side-by-side output).
 
 Needs `yt-dlp` and `ffmpeg`. Keep yt-dlp current (`yt-dlp -U`,
 `pip install -U yt-dlp` or `uv tool upgrade yt-dlp`): an old one gets 403s
@@ -149,7 +150,40 @@ none of them.
 
 ## Output
 
-The breakdown block, then the script block from `script`, then the captions.
+Always in this order, one after another, so the user can study the original
+and then read their version against it:
+
+**1. The breakdown block** (Step 3).
+
+**2. ORIGINAL SCRIPT**: what the creator actually said, timed, from
+`original_script.txt`, with the on-screen card for each beat read off the
+frames where there is one. Fix obvious transcription errors (brand names,
+numbers) and mark the beats: HOOK, STAKE, BODY, PAYOFF, CTA.
+
+```
+ORIGINAL SCRIPT  ·  @account  ·  46s  ·  for study only, never reuse these lines
+
+0:00  HOOK    "If you want to build full games with Claude Code, here are five
+               plugins..."                          card: BUILD FULL GAMES
+0:06  BODY 1  "The first is Claude Code Game Studios, a pack of 49 AI agents..."
+...
+0:42  CTA     "Comment game down below and I'll send you the link."
+```
+
+**3. SUGGESTED SCRIPT**: the user's version from `script`, in the same beat
+layout (time, role, line, on-screen card), so the two read side by side. Then
+its shot list or scene list.
+
+**4. THE MAP**: a few lines on what carried over and what changed. For
+example: "kept: numbered list, one tool per beat, proof on screen, keyword
+ask. Changed: hook formula #10 to #4, new device (each tool replaces a job),
+keyword GAME to STACK." This is what proves it is a remix and not a copy.
+
+**5. Captions** per platform, from `caption`.
+
+If the user asked for several scripts, repeat 2 to 4 for each, original first
+every time.
+
 Append to `~/.claude/reels-shorts/log.md` on "yes", with the source URL, so
 `audit` can later tell which remixed formulas worked for this account.
 

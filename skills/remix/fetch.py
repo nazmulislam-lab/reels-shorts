@@ -112,7 +112,10 @@ def meta_from_ytdlp(info, url):
     return {
         "url": url,
         "platform": platform_of(url),
-        "account": info.get("uploader_id") or info.get("channel") or info.get("uploader"),
+        # YouTube's uploader_id is "@handle"; Instagram's is a number, and its
+        # readable handle is in "channel".
+        "account": (info.get("uploader_id") if str(info.get("uploader_id") or "").startswith("@")
+                    else info.get("channel") or info.get("uploader_id") or info.get("uploader")),
         "account_name": info.get("uploader") or info.get("channel"),
         "followers": info.get("channel_follower_count"),
         "views": info.get("view_count"),
@@ -448,6 +451,15 @@ def cmd_fetch(args):
         json.dump(result, fh, indent=2, ensure_ascii=False)
     with open(os.path.join(out, "transcript.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(b["text"] for b in beats) + ("\n" if beats else ""))
+    # The original script as said, timed, for the side-by-side in the output.
+    def mmss(t):
+        return f"{int(t // 60)}:{t % 60:04.1f}"
+    with open(os.path.join(out, "original_script.txt"), "w", encoding="utf-8") as fh:
+        who = meta.get("account") or meta.get("account_name") or "unknown"
+        fh.write(f"# original script, as said, by {who} ({meta.get('url') or 'local file'})\n")
+        fh.write("# for study only: never reuse these lines\n")
+        for b in beats:
+            fh.write(f"{mmss(b['start'])}  {b['text']}\n")
 
     print(f"\nFETCHED  ·  {meta.get('platform')}  ·  {meta.get('account') or '?'}  ·  "
           f"{meta.get('views') if meta.get('views') is not None else '?'} views")
@@ -467,7 +479,7 @@ def cmd_fetch(args):
     elif not words:
         print("  NEXT          no transcript. Install faster-whisper, set ELEVENLABS_API_KEY,"
               " or use the Apify transcript add-on")
-    print(f"\n  wrote {os.path.join(out, 'breakdown.json')} and transcript.txt\n")
+    print(f"\n  wrote {os.path.join(out, 'breakdown.json')}, transcript.txt and original_script.txt\n")
 
 
 def views_of(it):
