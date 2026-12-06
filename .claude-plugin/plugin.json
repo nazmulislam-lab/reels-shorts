@@ -1,0 +1,13 @@
+{
+  "name": "creator-kit",
+  "description": "Fourteen Claude skills for short-form video on Instagram, TikTok, Facebook and YouTube Shorts: remix any video you send into your own version, scripts off 26 scored hook formulas with a timed beat sheet, viral research ranked by outlier multiple (Apify or free yt-dlp), platform-aware caption linting, carousels, stories, profile scoring, weekly plans, comments, replies, DMs, repurposing, audits, and a humanizer.",
+  "version": "1.0.0",
+  "author": {
+    "name": "nazmulislam-lab",
+    "url": "https://github.com/nazmulislam-lab"
+  },
+  "homepage": "https://github.com/nazmulislam-lab/creator-kit",
+  "repository": "https://github.com/nazmulislam-lab/creator-kit",
+  "license": "MIT",
+  "keywords": ["instagram", "tiktok", "facebook", "youtube-shorts", "reels", "short-form", "scripts", "hooks", "captions", "humanizer", "apify", "content"]
+}

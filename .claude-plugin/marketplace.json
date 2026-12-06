@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "creator-kit",
+  "description": "Short-form video skills for Claude: Instagram, TikTok, Facebook and YouTube Shorts",
+  "owner": {
+    "name": "nazmulislam-lab",
+    "url": "https://github.com/nazmulislam-lab"
+  },
+  "plugins": [
+    {
+      "name": "creator-kit",
+      "description": "Fourteen skills for short-form video: remix a video into your own script, scored hooks, beat sheets, viral research, platform-aware captions, carousels, stories, profile scoring, plans, comments, replies, DMs, repurposing, audits and a humanizer.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/nazmulislam-lab/creator-kit"
+    }
+  ]
+}
